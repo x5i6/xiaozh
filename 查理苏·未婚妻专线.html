@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=yes">
+    <title>查理苏·未婚妻专线</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{background:linear-gradient(145deg,#f9eef7,#f3e0f0);font-family:system-ui;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}.chat-container{max-width:550px;width:100%;height:85vh;background:rgba(255,255,255,.88);backdrop-filter:blur(2px);border-radius:38px;display:flex;flex-direction:column;overflow:hidden}.chat-header{background:linear-gradient(135deg,#261b2c,#3d2a48);padding:18px 20px;display:flex;align-items:center;gap:14px}.charles-avatar{width:52px;height:52px;background:radial-gradient(circle at 30%20%,#f9e0c0,#e6b8a2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 0 3px #f6cdff}.header-info h2{color:#ffecf0;font-size:1.5rem}.status{font-size:.75rem;color:#e2bfda}.chat-messages{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:16px}.message{display:flex;gap:12px;max-width:90%;animation:fadeSlideUp .25s ease}@keyframes fadeSlideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.message.user{align-self:flex-end;flex-direction:row-reverse}.message-avatar{width:38px;height:38px;background:#cfb1cd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}.message.user .message-avatar{background:#c8a2c8;color:#fff}.message.charlie .message-avatar{background:#ffdab9;color:#562c4e}.bubble{background:#fff;padding:12px 16px;border-radius:24px;border-top-left-radius:6px;word-wrap:break-word;line-height:1.45}.message.user .bubble{background:#2e1f38;color:#ffeafc;border-top-right-radius:6px}.card-message{background:#fef7e8;border-radius:28px;padding:12px 14px;border-left:8px solid #e2a9ce}.message.user .card-message{background:#3e2a48;border-left-color:#ffb3e6}.card-title{font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#c2679e}.card-image{margin-top:10px;max-width:200px;border-radius:20px;overflow:hidden}.card-image img{width:100%;border-radius:18px;max-height:180px}.chat-input-area{background:rgba(255,248,250,.95);padding:14px 16px 20px;border-top:1px solid #f2dfec;display:flex;flex-direction:column;gap:12px}.input-row{display:flex;gap:12px}.input-row input{flex:1;background:#f9f1f7;padding:12px 18px;border-radius:40px;border:1px solid #ffe0f0;outline:none}.send-btn{background:#b77eaa;border:none;width:48px;height:48px;border-radius:50%;color:#fff;cursor:pointer}.action-buttons{display:flex;gap:12px}.action-btn{flex:1;background:#f3e6f2;border:none;padding:10px 0;border-radius:50px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#4d3250}.footer-tip{font-size:.7rem;text-align:center;color:#bb9fb2}
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <div class="chat-header">
+        <div class="charles-avatar">🩺✨</div>
+        <div class="header-info"><h2>Charlie·查理苏 <i class="fas fa-crown"></i></h2><div class="status"><i class="fas fa-circle"></i> 未婚妻专线</div></div>
+        <button id="clearChatBtn" class="action-btn" style="width:auto;padding:8px 12px"><i class="fas fa-trash-alt"></i> 重置</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+        <div class="input-row"><input type="text" id="messageInput" placeholder="给查理苏发讯息..."><button class="send-btn" id="sendMsgBtn"><i class="fas fa-paper-plane"></i></button></div>
+        <div class="action-buttons"><button class="action-btn" id="uploadImageCardBtn"><i class="fas fa-image"></i> 上传字卡·图片</button><button class="action-btn" id="createTextCardBtn"><i class="fas fa-envelope-open-text"></i> 手作字卡·情书</button></div>
+        <div class="footer-tip"><i class="fas fa-heart" style="color:#d98cb3"></i> 字卡自动发送，查理苏浪漫回应~</div>
+    </div>
+</div>
+<script>
+    const charlieTextReplies=["呵，未婚妻，这么直接的表白，是想让我今晚睡不着吗？","就知道你想我了，毕竟本少爷的魅力无人能挡～","嗯？在担心什么？有我在，每一天都是玫瑰色。","未婚妻，你主动传讯的样子，让我心情很不错。","想听我的声音？那就多说几句。","这条消息我收藏了。等你成为查理苏夫人，一起重温。","不愧是我选中的未婚妻。","别太想我，今晚梦里见✨","作为完美未婚夫，我的回复必须让你的心跳漏一拍～","傻子，我一直在。"];
+    const imageCardReplies=["这张字卡让我更想立刻见到你了。","你拍的东西都这么可爱？不过再好看也不如你本人。","收藏了，放进我的未婚妻专属相册。","你上传的小卡片我都喜欢。","哼，就一张图片就想打发我？我要你亲口对我说。","连随手拍都这么有品味，不愧是我未来的夫人。"];
+    const textCardReplies=["未婚妻亲手写的字卡？我要把它裱起来。","字里行间都是对我的爱意，本少爷盖章认证。","这些话撞得我心口发烫。你赢了，查理苏彻底被你迷住了。","你的每个字我都认真读了。作为交换，我要送你999朵玫瑰。","文字太单薄，下次见面我要听你亲口说一百遍。","不愧是未婚妻，文采和我一样好。"];
+    function randomItem(a){return a[Math.floor(Math.random()*a.length)]}
+    function getSmartCharlieReply(t){let l=t.toLowerCase();if(l.includes("想你")||l.includes("思念"))return"想我了？正好，我也在想你。💘";if(l.includes("医生")||l.includes("手术"))return"身为医生，我治愈无数人，但唯独你是我的特效药。";if(l.includes("帅"))return"你终于发现本少爷的绝世容颜了？不过比起脸，我更希望你说爱我。";if(l.includes("生气"))return"未婚妻闹脾气也这么可爱。过来，给你一个特权拥抱。";return randomItem(charlieTextReplies)}
+    let messages=[];const chatBox=document.getElementById('chatMessages');
+    function escapeHtml(s){if(!s)return '';return s.replace(/[&<>]/g,m=>{if(m==='&')return'&amp;';if(m==='<')return'&lt;';if(m==='>')return'&gt;';return m;})}
+    function render(){chatBox.innerHTML='';for(let m of messages){let d=document.createElement('div');d.className='message '+m.sender;let a=document.createElement('div');a.className='message-avatar';a.innerHTML=m.sender==='charlie'?'🩺✨':'👰🏻‍♀️💗';let b=document.createElement('div');b.className='bubble';if(m.type==='text'){b.innerHTML='<span>'+escapeHtml(m.content)+'</span>'}else if(m.type==='card'){let cd=m.cardData;let w=document.createElement('div');w.className='card-message';if(cd.cardType==='image'){w.innerHTML='<div class="card-title"><i class="fas fa-camera-retro"></i> 💌 影像字卡</div><div class="card-content">✨ 未婚妻上传的珍贵瞬间 ✨</div><div class="card-image"><img src="'+escapeHtml(cd.imageUrl)+'" alt="字卡图片"></div>'}else{w.innerHTML='<div class="card-title"><i class="fas fa-feather-alt"></i> 📜 手作字卡 · '+escapeHtml(cd.title||'心意卡片')+'</div><div class="card-content">'+escapeHtml(cd.content||'...')+'</div>'}b.appendChild(w)}d.appendChild(a);d.appendChild(b);chatBox.appendChild(d)}setTimeout(()=>chatBox.scrollTop=chatBox.scrollHeight,30)}
+    function addMsg(s,t,c,d){messages.push({sender:s,type:t,content:c,cardData:d});render()}
+    function addUserText(t){if(!t.trim())return;addMsg('user','text',t.trim());setTimeout(()=>addMsg('charlie','text',getSmartCharlieReply(t)),400)}
+    function addUserCard(t,d){addMsg('user','card','',{cardType:t,...d});setTimeout(()=>{let r='';if(t==='image')r=randomItem(imageCardReplies);else r=randomItem(textCardReplies)+(d.content?.includes('爱')?' 💕爱这个字更有重量了。':'');addMsg('charlie','text',r)},500)}
+    function init(){if(!messages.length){addMsg('charlie','text','呵，我的未婚妻终于连接专属传讯了？等你好久了。💖');addMsg('charlie','text','我是查理苏，你的完美未婚夫。有什么情话、字卡，统统交出来。')}}
+    document.getElementById('sendMsgBtn').onclick=()=>{let i=document.getElementById('messageInput');if(i.value.trim()){addUserText(i.value);i.value=''}};
+    document.getElementById('messageInput').addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('sendMsgBtn').click()}});
+    document.getElementById('uploadImageCardBtn').onclick=()=>{let i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=e=>{let f=e.target.files[0];if(f&&f.type.startsWith('image/')){let r=new FileReader();r.onload=ev=>addUserCard('image',{imageUrl:ev.target.result});r.readAsDataURL(f)}};i.click()};
+    document.getElementById('createTextCardBtn').onclick=()=>{let t=prompt('✨ 字卡标题','给查理苏的小情书');if(t===null)t='心动小笺';let c=prompt('💌 写下你想说的话','未婚妻的真心');if(c===null)c='永远爱你';addUserCard('textCard',{title:t||'情书',content:c||'我的心意'})};
+    document.getElementById('clearChatBtn').onclick=()=>{messages=[];init()};
+    init();
+</script>
+</body>
+</html>
